@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产品详情 · 星月阁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap"
+        media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="main-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-moon">🌙</span>
+      <div class="logo-text">
+        <span class="logo-main">星月阁</span>
+        <span class="logo-sub">菩提文玩 · 源头选品</span>
+      </div>
+    </a>
+    <div class="header-search">
+      <div class="search-box">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" placeholder="搜索商品名称…"
+               autocomplete="off" spellcheck="false"
+               onkeydown="if(event.key==='Enter')window.location.href='index.html?q='+encodeURIComponent(this.value)">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 面包屑 ===== -->
+<nav class="breadcrumb-bar" aria-label="breadcrumb">
+  <div class="container">
+    <a href="index.html"><i class="fas fa-home"></i> 首页</a>
+    <i class="fas fa-chevron-right sep-icon"></i>
+    <span id="breadCategory">商品</span>
+    <i class="fas fa-chevron-right sep-icon"></i>
+    <span id="breadName" class="bread-current">详情</span>
+  </div>
+</nav>
+
+<!-- ===== 产品主区域 ===== -->
+<section class="product-main">
+  <div class="container">
+    <div class="product-layout" id="productLayout">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i><span>加载中…</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 产品详情图 ===== -->
+<section class="product-detail-section" id="detailSection" style="display:none">
+  <div class="container">
+    <div class="detail-header">
+      <h3 class="detail-title"><i class="fas fa-images"></i> 详情图片</h3>
+    </div>
+    <div class="detail-images" id="detailImages"></div>
+  </div>
+</section>
+
+<!-- ===== AI 客服浮窗 ===== -->
+<div class="ai-float-btn" onclick="openAI()" title="在线咨询">
+  <i class="fas fa-comments"></i>
+  <span class="ai-tip">咨询</span>
+</div>
+<div class="ai-chat-modal" id="aiModal">
+  <div class="ai-chat-box">
+    <div class="ai-chat-header">
+      <div class="ai-avatar"><i class="fas fa-headset"></i></div>
+      <div class="ai-title">
+        <span>星月阁 · 在线客服</span>
+        <span class="ai-status">在线</span>
+      </div>
+      <button class="ai-close" onclick="closeAI()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="ai-chat-body" id="aiChatBody"></div>
+    <div class="ai-quick-btns" id="aiQuickBtns"></div>
+    <div class="ai-chat-input">
+      <input type="text" id="aiInput" placeholder="请输入问题…"
+             autocomplete="off"
+             onkeydown="if(event.key==='Enter')sendAI()">
+      <button onclick="sendAI()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 页脚 ===== -->
+<footer class="main-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo"><span>🌙</span><span class="footer-name">星月阁</span></div>
+      <p>专注菩提文玩十年，源头直供，品质保障</p>
+    </div>
+    <div class="footer-contact">
+      <h4>联系我们</h4>
+      <p><i class="fab fa-weixin"></i> 微信：erenjager-1</p>
+      <p><i class="fas fa-phone"></i> 电话：13040298298</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 星月阁 · 菩提文玩选品展示</p></div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/product.js"></script>
+<script src="js/ai-service.js"></script>
+</body>
+</html>

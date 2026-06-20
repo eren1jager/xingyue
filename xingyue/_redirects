@@ -1,0 +1,3 @@
+# Cloudflare Pages 路由配置
+# SPA 模式：找不到文件时返回 index.html
+# （本站是多页面，不需要 SPA fallback，保留此文件作备用）

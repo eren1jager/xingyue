@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商家后台 · 星月阁</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+<!-- 登录页 -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">🌙</div>
+    <h2>星月阁 · 商家后台</h2>
+    <p>请输入管理员密码</p>
+    <form onsubmit="adminLogin(); return false;" autocomplete="off">
+      <input type="password" id="adminPwd" placeholder="输入密码" autocomplete="current-password">
+      <button type="submit" class="login-btn">登 录</button>
+    </form>
+    <span class="login-hint">默认密码：admin123</span>
+  </div>
+</div>
+
+<!-- 主布局 -->
+<div class="admin-wrap" id="adminWrap" style="display:none">
+
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span>🌙</span><span>星月阁</span></div>
+    <nav>
+      <a class="nav-link active" data-page="dashboard" onclick="switchPage('dashboard',this)" href="#">
+        <i class="fas fa-chart-bar"></i><span>数据总览</span>
+      </a>
+      <a class="nav-link" data-page="products" onclick="switchPage('products',this)" href="#">
+        <i class="fas fa-box-open"></i><span>商品管理</span>
+      </a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" target="_blank"><i class="fas fa-eye"></i><span>预览前台</span></a>
+      <button onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i><span>退出</span></button>
+    </div>
+  </aside>
+
+  <!-- 主内容区 -->
+  <div class="main-content">
+
+    <!-- 数据总览 -->
+    <div class="page-content active" id="pageDashboard">
+      <div class="page-hd"><h2>数据总览</h2></div>
+      <div class="dash-cards" id="dashCards">
+        <div class="loading-inline"><i class="fas fa-spinner fa-spin"></i></div>
+      </div>
+      <div class="dash-section">
+        <div class="section-hd">近期商品</div>
+        <div id="recentProducts">加载中...</div>
+      </div>
+    </div>
+
+    <!-- 商品管理 -->
+    <div class="page-content" id="pageProducts">
+      <div class="page-hd">
+        <h2>商品管理</h2>
+        <button class="btn-primary" onclick="openProductForm()">
+          <i class="fas fa-plus"></i> 新增商品
+        </button>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="fKeyword" placeholder="搜索商品名称…" oninput="loadAdminProducts()">
+      </div>
+      <div class="table-wrap" id="productTableWrap">
+        <div class="loading-inline"><i class="fas fa-spinner fa-spin"></i></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 商品表单弹窗 -->
+<div class="modal-mask" id="modalMask" style="display:none" onclick="handleMaskClick(event)">
+  <div class="modal-dialog" id="modalDialog">
+    <div class="modal-hd">
+      <h3 id="formTitle">新增商品</h3>
+      <button class="modal-close" type="button" onclick="closeProductForm()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="productForm" onsubmit="submitProduct(event)">
+        <input type="hidden" id="fid">
+
+        <!-- 基本信息 -->
+        <div class="form-section">基本信息</div>
+        <div class="form-row">
+          <div class="form-col">
+            <label>商品名称 <em>*</em></label>
+            <input type="text" id="fName" placeholder="输入商品名称" required>
+          </div>
+          <div class="form-col">
+            <label>一级分类 <em>*</em></label>
+            <select id="fCategory" onchange="onCategoryChange()">
+              <option value="星月菩提">星月菩提</option>
+              <option value="龙脊菩提">龙脊菩提</option>
+              <option value="菩提根">菩提根</option>
+              <option value="孤品">孤品</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row" id="subCatRow" style="display:none">
+          <div class="form-col full">
+            <label>二级分类（星月菩提专属）</label>
+            <select id="fSubCategory">
+              <option value="">不限</option>
+              <option value="石玉料">石玉料</option>
+              <option value="原生态顺白">原生态顺白</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 图片 -->
+        <div class="form-section">商品图片</div>
+        <div class="form-row">
+          <div class="form-col full">
+            <label>主图 URL <em>*</em></label>
+            <input type="url" id="fMainImage" placeholder="https://... 主展示图" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-col full">
+            <label>附加图片 URL（每行一个，可留空）</label>
+            <textarea id="fImages" rows="3" placeholder="一行填一个图片地址，留空则只用主图"></textarea>
+          </div>
+        </div>
+
+        <!-- SKU 规格 -->
+        <div class="form-section">
+          规格列表（珠径 + 售价）
+          <button type="button" class="btn-xs" onclick="addSkuRow()">
+            <i class="fas fa-plus"></i> 添加规格
+          </button>
+        </div>
+        <div class="sku-wrap">
+          <table class="sku-table">
+            <thead>
+              <tr>
+                <th>珠径（如 10mm）</th>
+                <th>售价（¥）</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="skuBody"></tbody>
+          </table>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" onclick="closeProductForm()">取 消</button>
+          <button type="submit" class="btn-submit" id="submitBtn">保存商品</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="admin-toast"></div>
+<script src="js/admin.js"></script>
+</body>
+</html>

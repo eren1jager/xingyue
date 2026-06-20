@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星月阁 · 菩提文玩选品</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap"
+        media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="main-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-moon">🌙</span>
+      <div class="logo-text">
+        <span class="logo-main">星月阁</span>
+        <span class="logo-sub">菩提文玩 · 源头选品</span>
+      </div>
+    </a>
+    <div class="header-search">
+      <div class="search-box">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="searchInput" placeholder="搜索商品名称…"
+               autocomplete="off" spellcheck="false"
+               oninput="handleSearch(this.value)"
+               onkeydown="if(event.key==='Enter')renderProducts()">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Hero Banner ===== -->
+<section class="hero-banner">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">源头工厂 · 直供选品</div>
+      <h1 class="hero-title">星月菩提<em>自然天成</em></h1>
+      <p class="hero-desc">每一颗都承载着山海的馈赠</p>
+      <a href="#products" class="hero-cta">浏览全部商品 <i class="fas fa-arrow-down"></i></a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">10<em>年+</em></span>
+        <span class="stat-label">行业经验</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">50000<em>+</em></span>
+        <span class="stat-label">服务客户</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100<em>%</em></span>
+        <span class="stat-label">天然原料</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 分类导航 ===== -->
+<section class="category-nav" id="products">
+  <div class="container">
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" data-cat="all" onclick="filterProducts('all',this)">全部商品</button>
+      <button class="cat-tab has-sub" data-cat="星月菩提" onclick="filterProducts('星月菩提',this)">星月菩提 <i class="fas fa-chevron-down"></i></button>
+      <button class="cat-tab" data-cat="龙脊菩提" onclick="filterProducts('龙脊菩提',this)">龙脊菩提</button>
+      <button class="cat-tab" data-cat="菩提根" onclick="filterProducts('菩提根',this)">菩提根</button>
+      <button class="cat-tab" data-cat="孤品" onclick="filterProducts('孤品',this)">孤品</button>
+      <button class="cat-tab" data-cat="hot" onclick="filterProducts('hot',this)"><i class="fas fa-fire"></i> 热销</button>
+      <button class="cat-tab" data-cat="其他" onclick="filterProducts('其他',this)">其他</button>
+    </div>
+    <div class="sub-cat-bar" id="subCatBar" style="display:none">
+      <button class="sub-cat-btn active" data-sub="all" onclick="filterSub('all',this)">全部</button>
+      <button class="sub-cat-btn" data-sub="石玉料" onclick="filterSub('石玉料',this)">石玉料</button>
+      <button class="sub-cat-btn" data-sub="原生态顺白" onclick="filterSub('原生态顺白',this)">原生态顺白</button>
+    </div>
+    <div class="sort-bar">
+      <span class="total-count" id="totalCount"></span>
+      <div class="sort-opts">
+        <button class="sort-btn active" onclick="sortProducts('default',this)">综合排序</button>
+        <button class="sort-btn" onclick="sortProducts('price_asc',this)">价格↑</button>
+        <button class="sort-btn" onclick="sortProducts('price_desc',this)">价格↓</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 产品列表 ===== -->
+<main class="products-section">
+  <div class="container">
+    <div class="product-grid" id="productGrid">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i><span>加载中…</span>
+      </div>
+    </div>
+    <div class="no-result hidden" id="noResult">
+      <i class="fas fa-box-open"></i><p>暂无相关商品</p>
+    </div>
+  </div>
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer class="main-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo"><span>🌙</span><span class="footer-name">星月阁</span></div>
+      <p>专注菩提文玩十年，源头直供，品质保障</p>
+    </div>
+    <div class="footer-contact">
+      <h4>联系我们</h4>
+      <p><i class="fab fa-weixin"></i> 微信：erenjager-1</p>
+      <p><i class="fas fa-phone"></i> 电话：13040298298</p>
+      <p><i class="fas fa-map-marker-alt"></i> 海南省文昌市</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 星月阁 · 菩提文玩选品展示</p></div>
+</footer>
+
+<!-- ===== AI 客服浮窗 ===== -->
+<div class="ai-float-btn" onclick="openAI()" title="在线咨询">
+  <i class="fas fa-comments"></i>
+  <span class="ai-tip">咨询</span>
+</div>
+<div class="ai-chat-modal" id="aiModal">
+  <div class="ai-chat-box">
+    <div class="ai-chat-header">
+      <div class="ai-avatar"><i class="fas fa-headset"></i></div>
+      <div class="ai-title">
+        <span>星月阁 · 在线客服</span>
+        <span class="ai-status">在线</span>
+      </div>
+      <button class="ai-close" onclick="closeAI()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="ai-chat-body" id="aiChatBody"></div>
+    <div class="ai-quick-btns" id="aiQuickBtns"></div>
+    <div class="ai-chat-input">
+      <input type="text" id="aiInput" placeholder="请输入问题…"
+             autocomplete="off"
+             onkeydown="if(event.key==='Enter')sendAI()">
+      <button onclick="sendAI()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/main.js"></script>
+<script src="js/ai-service.js"></script>
+</body>
+</html>
